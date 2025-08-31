@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> fruver - Tienda Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --electric-green: #4CFF7C;
+            --deep-black: #111111;
+            --pure-white: #FFFFFF;
+            --neon-aqua: #00E5FF;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --error-red: #ff4757;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--pure-white);
+            color: var(--deep-black);
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--deep-black);
+            color: var(--pure-white);
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--electric-green), var(--neon-aqua));
+        }
+        
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: bold;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo span {
+            color: var(--electric-green);
+        }
+        
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 1rem;
+            color: var(--deep-black);
+        }
+        
+        h2 {
+            border-bottom: 2px solid var(--electric-green);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .product-card {
+            background-color: var(--pure-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            height: 160px;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .product-image-placeholder {
+            font-size: 3rem;
+            color: var(--medium-gray);
+        }
+        
+        .product-info {
+            padding: 1.2rem;
+        }
+        
+        .product-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            color: var(--deep-black);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .quantity-btn {
+            background-color: var(--electric-green);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            height: 30px;
+            text-align: center;
+            margin: 0 0.5rem;
+            border: 1px solid var(--medium-gray);
+            border-radius: 4px;
+        }
+        
+        .add-to-cart {
+            background-color: var(--deep-black);
+            color: var(--pure-white);
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--electric-green);
+            color: var(--deep-black);
+        }
+        
+        .cart-section {
+            background-color: var(--light-gray);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        
+        .cart-items {
+            margin-bottom: 1.5rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+        
+        .cart-item-info {
+            flex-grow: 1;
+        }
+        
+        .remove-item {
+            background-color: transparent;
+            border: none;
+            color: var(--error-red);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 1rem;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+        
+        .remove-item:hover {
+            background-color: rgba(255, 71, 87, 0.1);
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            border-top: 2px solid var(--electric-green);
+        }
+        
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            margin-top: 1rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+        
+        .whatsapp-icon {
+            width: 24px;
+            height: 24px;
+        }
+        
+        footer {
+            background-color: var(--deep-black);
+            color: var(--pure-white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"> fruver <span>.</span></div>
+        <div class="tagline">Frescura y innovación a tu alcance</div>
+    </header>
+    
+    <div class="container">
+        <h2>Nuestros Productos</h2>
+        <p>Selecciona la cantidad de cada producto que deseas agregar a tu pedido.</p>
+        
+        <div class="products-grid" id="products-grid">
+            <!-- Los productos se cargarán dinámicamente con JavaScript -->
+        </div>
+        
+        <div class="cart-section">
+            <h2>Tu Pedido</h2>
+            <div class="cart-items" id="cart-items">
+                <!-- Los productos seleccionados aparecerán aquí -->
+                <p class="empty-cart-message">No has agregado productos aún.</p>
+            </div>
+            
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">$0</span>
+            </div>
+            
+            <button class="whatsapp-btn" id="whatsapp-btn" disabled>
+                <svg class="whatsapp-icon" viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.510-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.49"/>
+                </svg>
+                Enviar pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+    
+    <footer>
+        <p> fruver  - Frescura y innovación a tu alcance</p>
+        <p>© 2023 - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        // Datos de productos (precios por kg)
+        const products = [
+            { id: 1, name: "Cebolla", price: 2500, unit: "kg" },
+            { id: 2, name: "Tomate", price: 2500, unit: "kg" },
+            { id: 3, name: "Zanahoria", price: 1800, unit: "kg" },
+            { id: 4, name: "Papa", price: 2000, unit: "kg" },
+            { id: 5, name: "Aguacate", price: 5000, unit: "unidad" },
+            { id: 6, name: "Limón", price: 800, unit: "unidad" },
+            { id: 7, name: "Plátano", price: 1200, unit: "kg" },
+            { id: 8, name: "Manzana", price: 2000, unit: "UN" }
+        ];
+        
+        // Carrito de compras
+        let cart = [];
+        
+        // Función para formatear precios
+        function formatPrice(price) {
+            return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(price);
+        }
+        
+        // Función para renderizar productos
+        function renderProducts() {
+            const productsGrid = document.getElementById('products-grid');
+            productsGrid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <div class="product-image-placeholder">🥬</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">${formatPrice(product.price)}/${product.unit}</div>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn minus" data-id="${product.id}">-</button>
+                            <input type="number" class="quantity-input" id="qty-${product.id}" value="0" min="0" readonly>
+                            <button class="quantity-btn plus" data-id="${product.id}">+</button>
+                        </div>
+                        <button class="add-to-cart" data-id="${product.id}">Agregar al pedido</button>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Event listeners para botones de cantidad
+            document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    const input = document.getElementById(`qty-${id}`);
+                    input.value = parseInt(input.value) + 1;
+                });
+            });
+            
+            document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    const input = document.getElementById(`qty-${id}`);
+                    if (parseInt(input.value) > 0) {
+                        input.value = parseInt(input.value) - 1;
+                    }
+                });
+            });
+            
+            // Event listeners para botones de agregar al carrito
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    const quantity = parseInt(document.getElementById(`qty-${id}`).value);
+                    
+                    if (quantity > 0) {
+                        addToCart(id, quantity);
+                    }
+                });
+            });
+        }
+        
+        // Función para agregar productos al carrito
+        function addToCart(productId, quantity) {
+            const product = products.find(p => p.id === productId);
+            
+            // Verificar si el producto ya está en el carrito
+            const existingItemIndex = cart.findIndex(item => item.id === productId);
+            
+            if (existingItemIndex >= 0) {
+                // Actualizar cantidad si ya existe
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                // Agregar nuevo item al carrito
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: quantity,
+                    unit: product.unit
+                });
+            }
+            
+            updateCart();
+        }
+        
+        // Función para eliminar producto del carrito
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+        
+        // Función para actualizar el carrito
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const whatsappBtn = document.getElementById('whatsapp-btn');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart-message">No has agregado productos aún.</p>';
+                cartTotal.textContent = formatPrice(0);
+                whatsappBtn.disabled = true;
+                return;
+            }
+            
+            // Habilitar el botón de WhatsApp
+            whatsappBtn.disabled = false;
+            
+            // Calcular total y generar HTML de items
+            let total = 0;
+            let cartHTML = '';
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                cartHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <span>${item.name} x${item.quantity} ${item.unit}</span>
+                            <span>${formatPrice(itemTotal)}</span>
+                        </div>
+                        <button class="remove-item" data-id="${item.id}" title="Eliminar producto">✕</button>
+                    </div>
+                `;
+            });
+            
+            cartItems.innerHTML = cartHTML;
+            cartTotal.textContent = formatPrice(total);
+            
+            // Agregar event listeners a los botones de eliminar
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.getAttribute('data-id'));
+                    removeFromCart(id);
+                });
+            });
+        }
+        
+        // Event listener para el botón de WhatsApp
+        document.getElementById('whatsapp-btn').addEventListener('click', () => {
+            if (cart.length === 0) return;
+            
+            // Crear mensaje para WhatsApp
+            let message = "¡Hola! Me gustaría hacer el siguiente pedido:\n\n";
+            
+            cart.forEach(item => {
+                message += `• ${item.name} - ${item.quantity} ${item.unit}\n`;
+            });
+            
+            message += `\nTotal: ${document.getElementById('cart-total').textContent}\n\n`;
+            message += "Por favor, confirmen disponibilidad y tiempo de entrega. ¡Gracias!";
+            
+            // Número de WhatsApp (reemplaza con el número real)
+            const phoneNumber = "573116280351"; // Ejemplo: número colombiano
+            
+            // Crear el enlace de WhatsApp
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // Abrir WhatsApp en una nueva ventana
+            window.open(whatsappURL, '_blank');
+        });
+        
+        // Inicializar la página
+        renderProducts();
+        updateCart();
+    </script>
+</body>
+</html>
